@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Додавання чисел (Python)</title>
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css">
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input, button {
+            font-size: 18px;
+            margin: 5px;
+            padding: 5px;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Додавання двох чисел (Python)</h2>
+
+    <input type="number" id="num1" placeholder="Перше число">
+    <br>
+
+    <input type="number" id="num2" placeholder="Друге число">
+    <br>
+
+    <button py-click="add_numbers()">Додати</button>
+
+    <div id="result"></div>
+
+    <py-script>
+from pyscript import Element
+
+def add_numbers():
+    n1 = Element("num1").value
+    n2 = Element("num2").value
+
+    if n1 == "":
+        n1 = 0
+    if n2 == "":
+        n2 = 0
+
+    sum = float(n1) + float(n2)
+
+    Element("result").write(f"Результат: {sum}")
+    </py-script>
+
+</body>
+</html>
